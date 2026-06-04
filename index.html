@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <meta name="description" content="A minimal todo list app" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">My Todos</h1>
+      <p class="app__subtitle">Stay focused, finish one at a time</p>
+    </header>
+
+    <form class="new-todo" id="new-todo-form" autocomplete="off">
+      <button type="button" class="new-todo__toggle-all" id="toggle-all" title="Toggle all" aria-label="Toggle all complete">❯</button>
+      <input
+        type="text"
+        class="new-todo__input"
+        id="new-todo-input"
+        placeholder="What needs to be done?"
+        aria-label="New todo"
+        maxlength="200"
+      />
+      <button type="submit" class="new-todo__add" id="add-btn">Add</button>
+    </form>
+
+    <ul class="todo-list" id="todo-list"></ul>
+
+    <p class="empty-state" id="empty-state" hidden>No todos yet. Add one to get started.</p>
+
+    <footer class="app__footer" id="footer" hidden>
+      <span class="app__count" id="count"></span>
+      <div class="filters" id="filters" role="group" aria-label="Filter todos">
+        <button type="button" class="filter is-active" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="active">Active</button>
+        <button type="button" class="filter" data-filter="completed">Completed</button>
+      </div>
+      <button type="button" class="clear-completed" id="clear-completed">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
